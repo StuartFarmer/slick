@@ -2,62 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.3.0] - 2026-09-11
 
 ### Added
-- `OpenRouterAPI` for direct sync/async text calls with OpenRouter credentials,
-  using the optional OpenAI SDK, plus `slick call --provider openrouter`.
-- Consolidated native turn records, provider codecs, and callable-tool support
-  under `slick.turns`; old `slick.tools` and private codec imports remain as
-  compatibility shims.
-- Added one shared Chat Completions turn codec for LiteLLM and OpenRouter;
-  the coding harness no longer contains a provider-specific turn adapter.
-- Native async `OpenAIAPI.aturn` and `AnthropicAPI.aturn` with callable tool definitions,
-  structured history, correlated results and preserved provider payloads. Each
-  request returns one turn; applications own execution and history.
-- Independent coding harness example with a Textual TUI, headless offline demo,
-  workspace tools, bounded subprocesses, real verification/repair, Jinja skills,
-  context compaction and explicit JSON sessions. Textual stays example-only.
-- Offline native transport, workspace, repair, session and UI acceptance tests.
-- Callable tools via `slick.tools.prepare_tools`, with optional `Tool` overrides,
-  inferred schemas, bound methods, strict argument/return validation, sync/async
-  invocation, and phased `ToolError` diagnostics. No decorator or provider loop.
-- Automated callable-tool contract tests, including Python 3.10/Pydantic 2.0 checks.
-- Rendering-only `Prompt("file.j2")` callable, independent of providers and state.
-- `QuestionAnswerer` example showing ordinary class methods and instance-owned
-  history with separate answer and critique templates.
-- Public `render(template, **variables)` and `parse(text, returns=str)` functions,
-  shared with the prompt decorator.
-- `@prompt(provider=...)` and native async decorated calls/rendering, with
-  application-owned persistence and retries.
-- Optional OpenAI Responses and Anthropic Messages adapters with sync/async calls,
-  explicit limits/retries, lazy SDK loading and owned/injected client lifecycle.
-- Native async CLI `acall`/`aexecute` with timeout/cancellation process cleanup.
-- Offline examples for summaries, templated conversation history and retrieval.
+- `Session` for bounded tool conversations, typed results, interaction history,
+  and snapshots, with native provider continuation where supported.
+- SQLite-backed `Inbox` request/reply channels and `@workflow`/`Workflow` for
+  recording awaited operations and recovering interrupted workflows.
+- OpenAI, Anthropic, OpenRouter, LiteLLM, Codex CLI, and Claude CLI providers
+  behind explicit provider instances; API SDKs are optional extras.
+- Ordinary Python functions and bound methods as tools, plus `@tool` and `Tool`
+  for explicit tool metadata and invocation.
+- Prompting-pattern examples, a paper planner with review and revision, and a
+  coding harness with workspace tools, checks, repair budgets, and a Textual UI.
+- A README quick start demonstrating a typed paper-to-plan function.
 
 ### Changed
-- Redesigned the coding harness around one conversation list, direct provider/tool calls,
-  bound workspace methods, and named UI methods. Version-2 saves contain conversation
-  data, never an execution queue; earlier harness snapshots are rejected explicitly.
-- Coding harness state no longer duplicates provider identity, workspace metadata,
-  or the edit ledger. Saving uses the active provider, and command dialogs use
-  Textual's built-in result waiting.
-- Provider implementations now live in `slick.providers`, with descriptive
-  `CodexCLI`, `ClaudeCLI`, `OpenAIAPI`, `AnthropicAPI`, and `LiteLLMAPI` classes.
-- Provider selection uses explicit instances in Python and required `--provider`
-  selection in `slick call`. Removed the CLI registry, `get_command`, `get_default`,
-  `set_default`, `SLICK_PROVIDER` / `SLICK_MODEL` fallbacks, and `slick provider`.
-- Removed short class aliases and obsolete compatibility modules; callers must
-  use the canonical provider names. Examples and tests follow the same naming.
-- Two prompting examples use string constraints compatible with Pydantic 2.0.
-- Prompt validation errors expose the rejected text in `.response`.
-- API SDKs are optional extras; the core still depends only on Jinja2 and Pydantic.
+- `@prompt` generates before running its Python body. `output_type=` controls
+  parsing; optional keyword-only `generated` receives the validated result.
+  Calls require exactly one of `provider=` or `session=`.
+- Providers return `(text, tool_requests)`. `Prompt`, `render`, and `parse`
+  remain independently usable rendering and validation operations.
+- Examples use decorators and Session bookkeeping while keeping retrieval,
+  validation, state changes, and orchestration in ordinary Python.
+- Coding harness version-2 saves retain conversation data without replaying tools.
 
 ### Removed
-- Prompt persistence: `cache=`, `log_dir=`, and `LOG_DIR`. Applications own caching,
-  logging, and file output; `output` is now an ordinary template argument.
-- Decorator inspection attributes `.source()`, `.template_name`, and `.returns`.
-  `.render()` and the wrapped function's annotations and docstring remain available.
+- Legacy model/provider aliases, registry commands, and implicit provider selection.
+- Prompt caching, logging, output-file handling, and automatic parse repair.
+- Decorator inspection attributes `.source()`, `.template_name`, and `.returns`;
+  `.render()`, function annotations, and docstrings remain available.
 
 ## [0.2.0]
 

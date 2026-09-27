@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "slick-ai"
-version = "0.2.0"
+version = "0.3.0"
 description = "Jinja templates to LLMs and back, as ordinary Python functions."
 authors = ["Stuart Farmer <stuart@lamden.io>"]
 readme = "README.md"

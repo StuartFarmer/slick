@@ -19,7 +19,10 @@ ENV/
 
 # Prompt run logs (see slick.prompts.LOG_DIR)
 logs/
-docs/
+docs/*
+!docs/how-to.md
+!docs/reference.md
+!docs/concepts.md
 
 # Test and coverage
 .coverage
@@ -44,3 +47,4 @@ htmlcov/
 skills-lock.json
 neural-code/
 outputs/
+docs/superpowers
